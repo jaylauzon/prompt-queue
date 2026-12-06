@@ -22,7 +22,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 APP_NAME = "Prompt Queue"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 APP_ID = "PromptQueue.Desktop"          # identité Windows (barre des tâches, raccourcis)
 
 BASE_DIR = Path(__file__).resolve().parent

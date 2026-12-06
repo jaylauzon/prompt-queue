@@ -47,6 +47,8 @@ QPushButton#Success { background: #166534; border: 1px solid #22C55E; font-weigh
 QPushButton#Success:hover { background: #15803D; }
 QPushButton#Danger { background: #7F1D1D; border: 1px solid #B91C1C; }
 QPushButton#Danger:hover { background: #991B1B; }
+QPushButton#Primary:disabled, QPushButton#Success:disabled, QPushButton#Danger:disabled {
+    background: #1C283B; color: #6B7280; border: 1px solid #2B3A50; font-weight: 400; }
 QPushButton#Nav { text-align: left; padding: 12px 14px; background: transparent; border: 0; border-radius: 7px; color: #D1D5DB; }
 QPushButton#Nav:hover, QPushButton#Nav[active="true"] { background: #233B5E; color: white; }
 QLineEdit, QPlainTextEdit, QComboBox, QSpinBox, QTimeEdit, QTextBrowser {
@@ -1059,6 +1061,8 @@ class MainWindow(QMainWindow):
         key = self.has_key()
         self.send_sel_btn.setEnabled(key)
         self.run_now_btn.setEnabled(key)
+        schedule_on = self.db.get_settings().get("schedule_enabled") == "1"
+        self.toggle_btn.setEnabled(key or schedule_on)   # on peut toujours désactiver
         self.mode_label.setText(_("Mode automatique (clé API)") if key else
                                 _("Mode manuel — ajoute une clé API pour l'envoi automatique"))
 
